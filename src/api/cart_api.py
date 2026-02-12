@@ -111,4 +111,4 @@ class CartAPI:
             'success': True,
             'cart': cart,
             'total_items': sum(item['quantity'] for item in cart['items'])
-        }
+        }# Updated validation logic
