@@ -1,0 +1,17 @@
+{
+  "restricted_windows": [
+    {
+      "name": "Peak Shopping Hours",
+      "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "hours": [9, 17],
+      "reason": "High traffic during business hours"
+    },
+    {
+      "name": "Weekend Maintenance",
+      "days": ["Saturday", "Sunday"],
+      "hours": [2, 6],
+      "reason": "Scheduled maintenance window"
+    }
+  ],
+  "notes": "Deployments outside these windows are automatically approved"
+}

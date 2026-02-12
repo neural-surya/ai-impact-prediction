@@ -1,0 +1,64 @@
+name: AI Impact Prediction with Intelligent Test Validation
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  push:
+    branches:
+      - main
+      - develop
+
+jobs:
+  ai-impact-prediction:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 0  # Fetch all history for git diff
+      
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      
+      - name: Install dependencies
+        run: |
+          pip install networkx matplotlib pandas numpy scikit-learn seaborn requests pytest pytest-json-report
+      
+      - name: Run Unified Impact Prediction
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          # This ONE script does EVERYTHING:
+          # 1. Analyzes the commit (real data)
+          # 2. Runs AI prediction
+          # 3. Runs intelligent tests if needed
+          # 4. Makes evidence-based decision
+          # 5. Posts results to GitHub
+          
+          # Conditionally add --pr argument
+          if [ -n "${{ github.event.pull_request.number }}" ]; then
+            # This is a PR
+            python unified_impact_prediction.py \
+              --commit ${{ github.sha }} \
+              --pr ${{ github.event.pull_request.number }} \
+              --repo .
+          else
+            # This is a direct push
+            python unified_impact_prediction.py \
+              --commit ${{ github.sha }} \
+              --repo .
+          fi
+      
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: impact-prediction-report
+          path: |
+            *.png
+            *.json
+            test_results.json

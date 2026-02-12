@@ -1,0 +1,12 @@
+[
+  {
+    "component": "PaymentAPI",
+    "timestamp": 1707609600,
+    "error": "Stripe timeout - payment processing delayed"
+  },
+  {
+    "component": "SearchAPI",
+    "timestamp": 1707606000,
+    "error": "ElasticSearch connection failed"
+  }
+]
